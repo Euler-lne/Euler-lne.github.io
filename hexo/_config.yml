@@ -1,0 +1,56 @@
+title: 小尾巴负电荷
+subtitle: 用代码造世界，用游戏装灵感
+description: 小尾巴负电荷的游戏开发博客。分享编程笔记、游戏开发思考和灵感碎片。
+keywords: [小尾巴负电荷, Euler-lne, 游戏开发, 编程, 开发日志]
+author: 小尾巴负电荷
+language: zh-CN
+timezone: Asia/Shanghai
+url: https://euler-lne.github.io
+root: /
+permalink: :year/:month/:day/:title/
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+skip_render: [robots.txt]
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: [euler-lne.github.io]
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: false
+syntax_highlighter: highlight.js
+highlight:
+  enable: true
+  line_number: true
+  auto_detect: false
+  tab_replace: '  '
+index_generator:
+  path: ''
+  per_page: 8
+  order_by: -date
+per_page: 12
+pagination_dir: page
+theme: butterfly
+search:
+  path: search.xml
+  field: all
+  content: true
+feed:
+  type: atom
+  path: atom.xml
+  limit: 20
+  content: true
+sitemap:
+  path: sitemap.xml
+  rel: false
+deploy:
+  type: ''

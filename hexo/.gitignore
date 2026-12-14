@@ -1,0 +1,9 @@
+node_modules/
+public/
+db.json
+.DS_Store
+debug.log
+source/vendor/
+
+# Unfinished OneNote material remains local.
+source/_drafts/

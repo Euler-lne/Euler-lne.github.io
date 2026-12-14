@@ -1,0 +1,39 @@
+{
+  "name": "negative-charge-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "小尾巴负电荷 · 游戏开发与编程分享",
+  "scripts": {
+    "new": "hexo new",
+    "clean": "hexo clean",
+    "build": "hexo clean && hexo generate",
+    "server": "hexo server --ip 127.0.0.1",
+    "check": "node tools/check-site.cjs",
+    "prebuild": "node tools/vendor.cjs",
+    "preserver": "node tools/vendor.cjs"
+  },
+  "hexo": {
+    "version": "8.1.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "7.3.1",
+    "hexo": "8.1.2",
+    "hexo-generator-archive": "2.0.0",
+    "hexo-generator-category": "2.0.0",
+    "hexo-generator-feed": "3.0.0",
+    "hexo-generator-index": "4.0.0",
+    "hexo-generator-searchdb": "1.5.0",
+    "hexo-generator-sitemap": "3.0.1",
+    "hexo-generator-tag": "2.0.0",
+    "hexo-renderer-marked": "7.0.1",
+    "hexo-renderer-pug": "3.0.0",
+    "hexo-renderer-stylus": "3.0.1",
+    "hexo-server": "3.0.0",
+    "hexo-theme-butterfly": "5.7.3",
+    "medium-zoom": "1.1.0",
+    "typed.js": "3.0.0"
+  }
+}

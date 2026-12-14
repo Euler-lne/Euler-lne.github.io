@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://euler-lne.github.io/sitemap.xml

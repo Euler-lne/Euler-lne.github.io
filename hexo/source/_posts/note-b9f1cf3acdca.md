@@ -1,0 +1,22 @@
+---
+title: "Godot｜常见组件"
+permalink: "notes/note-b9f1cf3acdca/"
+date: "2026-01-15T15:11:22.274Z"
+updated: "2026-01-15T15:11:22.274Z"
+description: "Godot学习笔记：常见组件。"
+categories: ["游戏开发","Godot"]
+tags: ["Godot","Godot"]
+cover: "/assets/pixel-world.svg"
+comments: false
+onenote_import_status: "owner_approved_learning_notes"
+note_series: "Godot"
+note_series_order: 15
+---
+
+<div class="note-lead"><span class="note-eyebrow">Godot / Godot</span><p>Godot学习笔记：常见组件。</p></div>
+
+<aside class="note-editorial">项目学习记录：保留原笔记的操作过程与配图，技术内容仍在持续校订。编辑器界面与 API 以原项目版本为准，代码片段需结合项目上下文使用。</aside>
+
+<div class="onenote-article"><section><h2>Health Component</h2><p>主要用于控制生命值，并产生生命变化和死亡事件，挂在healthcomponent的组件可以订阅实现相关的逻辑</p><div class="table-wrap note-table-wrap"><table class="note-table"><tr><td><pre><code class="language-csharp">using Godot;&#10;using System;&#10;public partial class HealthComponent : Node&#10;{&#10;    [Export] private int maxHealth = 1;&#10;    private int currentHealth;&#10;    public event Action OnDeath;&#10;    public int CurrentHealth&#10;    {&#10;        get { return currentHealth; }&#10;        private set&#10;        {&#10;            currentHealth = value;&#10;            if (value &lt;= 0)&#10;            {&#10;                currentHealth = 0;&#10;                OnDeath?.Invoke();&#10;            }&#10;        }&#10;    }&#10;    public override void _Ready()&#10;    {&#10;        currentHealth = maxHealth;&#10;    }&#10;    public void TakeDamge(int value)&#10;    {&#10;        CurrentHealth -= value;&#10;    }&#10;}</code></pre></td></tr></table></div><h2>HurtComponent</h2><p>受击组件：继承于&nbsp;Area2D&nbsp;，用于实现攻击，挂载到被攻击物体上，调用healthcomponent的生命值实现受击，其中伤害值来自hitcomponent，示例是一个多人联机的所有有&nbsp;IsMultiplayerAuthority()&nbsp;</p><div class="table-wrap note-table-wrap"><table class="note-table"><tr><td><pre><code class="language-csharp">using Godot;&#10;using System;&#10;public partial class HurtComponent : Area2D&#10;{&#10;    // Called when the node enters the scene tree for the first time.&#10;    [Export] private HealthComponent healthComponent;&#10;    public override void _Ready()&#10;    {&#10;        AreaEntered += OnAreaEnter;&#10;    }&#10;    public override void _ExitTree()&#10;    {&#10;        AreaEntered -= OnAreaEnter;&#10;    }&#10;    private void OnAreaEnter(Area2D area)&#10;    {&#10;        if (!IsMultiplayerAuthority() || area is not HitComponent)&#10;            return;&#10;        if (healthComponent == null)&#10;            GD.PrintErr("health component not initialize!");&#10;        HitComponent hitComponent = (HitComponent)area;&#10;        healthComponent.TakeDamge(hitComponent.Damge);&#10;        hitComponent.RegisterHurtBoxHit(this);&#10;    }&#10;}</code></pre></td></tr></table></div><h2>HitComponent</h2><p>攻击组件，同样的也要继承于&nbsp;Area2D&nbsp;，挂载到引发攻击的物体上，有伤害值这一属性，其中还有一个产生攻击的事件，主要是应为hitcomponent不能识别hurtcomponent的撞击，应为在godot中没有设置反过来的掩码，这一个事件在受到伤害的时候引发，在发起攻击的物体上订阅，主要的作用比如：当子弹打到敌人的时候子弹需要消失，同时添加了一个参数：hurtcomponent，方便之后使用</p><div class="table-wrap note-table-wrap"><table class="note-table"><tr><td><pre><code class="language-csharp">using Godot;&#10;using System;&#10;public partial class HitComponent : Area2D&#10;{&#10;    [Export] private int damge = 1;&#10;    public event Action&lt;HurtComponent&gt; HitEvent;&#10;    // 这个事件由HurtComponent引起，然后让子弹订阅，不在这里删除子弹，当子弹自己删除自己&#10;    // hitcomponent并不检测hurtcomponent的碰撞事件，没有设置掩码&#10;    public override void _Ready()&#10;    {&#10;    }&#10;    public override void _ExitTree()&#10;    {&#10;    }&#10;    public void RegisterHurtBoxHit(HurtComponent hurtComponent)&#10;    {&#10;        HitEvent?.Invoke(hurtComponent);&#10;    }&#10;    public int Damge&#10;    {&#10;        get { return damge; }&#10;        private set { damge = value; }&#10;    }&#10;}</code></pre></td></tr></table></div><figure class="note-figure"><img src="/images/onenote/f297c0cfe7a155c26ad8d0e6214aa4344048bc3468040c44e7d1925cb0012233.png" alt="常见组件 · 原配图 1" loading="lazy" decoding="async"><figcaption>原笔记配图 1</figcaption></figure><figure class="note-figure"><img src="/images/onenote/cecd2e70ffdfc2c545396833fe8e4c91990e902ad3b001e1b181b191cfb6a127.png" alt="常见组件 · 原配图 2" loading="lazy" decoding="async"><figcaption>原笔记配图 2</figcaption></figure><h2>注意</h2><p>在hitcomponent和hurtcomponent中都没有设计碰撞体，这样可以只有挂载到对应的物体上才设置，这样可以定制化的设计碰撞体。</p></section></div>
+
+<nav class="note-series" aria-label="系列导航"><strong>Godot</strong><div><a href="/notes/note-bd55bc1c3bb1/">← TCS</a><a href="/games/">系列目录</a><a href="/notes/note-7b653721c17f/">LookAt 与 Rotation →</a></div></nav>

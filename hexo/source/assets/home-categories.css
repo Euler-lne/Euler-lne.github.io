@@ -1,0 +1,19 @@
+#category-home{width:100%!important;max-width:1280px;margin:0 auto}
+.home-category-heading{margin:0 0 30px}
+.home-category-heading>span{font:11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2em;color:#27d9bf}
+.home-category-heading h2{margin:10px 0;font-size:28px;font-weight:650}
+.home-category-heading p{margin:0;color:#8fa1b7;font-size:15px}
+.home-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.home-category{display:flex;flex-direction:column;position:relative;min-height:300px;padding:32px;border:1px solid #283c53;border-radius:16px;color:inherit!important;background:linear-gradient(145deg,rgba(39,217,191,.07),rgba(123,98,222,.04));transition:border-color .2s,transform .2s,box-shadow .2s}
+.home-category:hover,.home-category:focus-visible{border-color:#27d9bf;transform:translateY(-5px);box-shadow:0 14px 40px #05141c40;outline:2px solid transparent}
+.home-category-icon{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border:1px solid #2a665e;background:#27d9bf10;color:#27d9bf;border-radius:14px;font-size:24px;margin-bottom:26px}
+.home-category-label{font:10px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;color:#8196ae;letter-spacing:.15em}
+.home-category h2{font-size:24px;margin:8px 0 12px;line-height:1.4}
+.home-category p{font-size:14px;line-height:1.9;color:#8fa1b7;margin:0 0 26px}
+.home-category-action{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;color:#27d9bf;font-size:13px}
+[data-theme=light] .home-category{border-color:#d1e3e2;background:linear-gradient(145deg,#f0fbf8,#f8f6ff)}
+[data-theme=light] .home-category p,[data-theme=light] .home-category-heading p{color:#5d7280}
+[data-theme=light] .home-category-action,[data-theme=light] .home-category-icon,[data-theme=light] .home-category-heading>span{color:#087f70}
+.topic-articles{line-height:2.1}.topic-empty{padding:28px;border:1px dashed #526576;border-radius:12px;color:#8fa1b7}
+@media(max-width:900px){.home-category-grid{grid-template-columns:1fr}.home-category{min-height:240px;padding:28px}.home-category-icon{margin-bottom:16px}.home-category-heading h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.home-category{transition:none}.home-category:hover,.home-category:focus-visible{transform:none}}

@@ -1,0 +1,22 @@
+---
+title: "麦田物语｜Schedule/路径生成"
+permalink: "notes/note-d8d3ce0f1986/"
+date: "2024-01-27T12:05:55.804Z"
+updated: "2024-01-27T12:05:55.804Z"
+description: "麦田物语学习笔记：Schedule/路径生成。"
+categories: ["游戏开发","Unity","麦田物语"]
+tags: ["Unity","麦田物语"]
+cover: "/assets/pixel-world.svg"
+comments: false
+onenote_import_status: "owner_approved_learning_notes"
+note_series: "麦田物语"
+note_series_order: 49
+---
+
+<div class="note-lead"><span class="note-eyebrow">Unity / 麦田物语</span><p>麦田物语学习笔记：Schedule/路径生成。</p></div>
+
+<aside class="note-editorial">项目学习记录：保留原笔记的操作过程与配图，技术内容仍在持续校订。编辑器界面与 API 以原项目版本为准，代码片段需结合项目上下文使用。</aside>
+
+<div class="onenote-article"><section><p>在场景加载后进行NPC的初始化</p><p>创建人物的日常信息脚本</p><div class="table-wrap note-table-wrap"><table class="note-table"><tr><td><pre><code class="language-csharp">using System.Collections;&#10;using System.Collections.Generic;&#10;using UnityEngine;&#10;using System;&#10;[System.Serializable]&#10;public class ScheduleDetails : IComparable&lt;ScheduleDetails&gt;&#10;{&#10;    public int hour, minute, day;&#10;    public int priority; // 优先级越小越先执行&#10;    public Season season;&#10;    public string targetScene;&#10;    public Vector2Int targetGridPos;&#10;    public AnimationClip clipAtStop;&#10;    public bool interactable;&#10;    public ScheduleDetails(int hour, int minute, int day, int priority, Season season, string targetScene, Vector2Int targetGridPosition, AnimationClip clipAtStop, bool interactable)&#10;    {&#10;        this.hour = hour;&#10;        this.minute = minute;&#10;        this.day = day;&#10;        this.priority = priority;&#10;        this.season = season;&#10;        this.targetScene = targetScene;&#10;        this.targetGridPos = targetGridPosition;&#10;        this.clipAtStop = clipAtStop;&#10;        this.interactable = interactable;&#10;    }&#10;    public int Time =&gt; (hour * 100) + minute;&#10;    public int CompareTo(ScheduleDetails other)&#10;    {&#10;        if (Time == other.Time)&#10;        {&#10;            if (priority &gt; other.priority)&#10;                return 1;&#10;            else&#10;                return -1;&#10;        }&#10;        else if (Time &gt; other.Time)&#10;        {&#10;            return 1;&#10;        }&#10;        else if (Time &lt; other.Time)&#10;        {&#10;            return -1;&#10;        }&#10;        return 0;&#10;    }&#10;}</code></pre></td></tr></table></div><p>创建数据库脚本</p><div class="table-wrap note-table-wrap"><table class="note-table"><tr><td><pre><code class="language-csharp">using System.Collections;&#10;using System.Collections.Generic;&#10;using UnityEngine;&#10;[CreateAssetMenu(fileName = "ScheduleDataList_SO", menuName = "ScheduleDataList")]&#10;public class ScheduleDataList_SO : ScriptableObject {&#10;    public List&lt;ScheduleDetails&gt; scheduleDetails;&#10;}</code></pre></td></tr></table></div><figure class="note-figure"><img src="/images/onenote/c39361bab9189e6a1a8517981dff5cf1bd40d4c600b89891234642040649cbb6.png" alt="Schedule/路径生成 · 原配图 1" loading="lazy" decoding="async"><figcaption>原笔记配图 1</figcaption></figure><p>为NPC添加数据库</p><figure class="note-figure"><img src="/images/onenote/54ec1f93e44dc3ee820b1c0b12fb788d8c9820a0690a4369f01409f4d2e67fbc.png" alt="Schedule/路径生成 · 原配图 2" loading="lazy" decoding="async"><figcaption>原笔记配图 2</figcaption></figure><p>创建一个可以排序的集合，这个排序会更具之前写的排序方法进行排序，先比较时间，时间相同比较优先级</p><p>TimeSpan  TimeSpan 结构 (System) | Microsoft Learn</p><p>?? 和 ??= 运算符 - Null 合并操作符 - C# | Microsoft Learn</p><p>Rigidbody-MovePosition - Unity 脚本 API</p><p>计算像素大小：20*20 一个 unit 那么一个像素大小为 0.05</p><p>完全感觉多此一举</p><figure class="note-figure"><img src="/images/onenote/da02ee6fb7aa83accfac13a7c6562bf74e9b2da244eb2d807d9bb6b485142f71.png" alt="Schedule/路径生成 · 原配图 3" loading="lazy" decoding="async"><figcaption>原笔记配图 3</figcaption></figure><figure class="note-figure"><img src="/images/onenote/8a0df7cfa801f5d356d65d002ca7008d550f005cf81b0c8d54c0cc783b90a7df.png" alt="Schedule/路径生成 · 原配图 4" loading="lazy" decoding="async"><figcaption>原笔记配图 4</figcaption></figure><figure class="note-figure"><img src="/images/onenote/7b1c893fe11ad290144404d36f7eafc5a29bb6b6c6d4f66aca67bc2541576a6f.png" alt="Schedule/路径生成 · 原配图 5" loading="lazy" decoding="async"><figcaption>原笔记配图 5</figcaption></figure></section></div>
+
+<nav class="note-series" aria-label="系列导航"><strong>麦田物语</strong><div><a href="/notes/note-890234fd00a2/">← 十一、NPC</a><a href="/games/">系列目录</a><a href="/notes/note-88a911d30288/">打包注意 →</a></div></nav>
