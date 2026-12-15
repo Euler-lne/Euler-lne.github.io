@@ -8,7 +8,7 @@
     "clean": "hexo clean",
     "build": "hexo clean && hexo generate",
     "server": "hexo server --ip 127.0.0.1",
-    "check": "node tools/check-site.cjs && node tools/check-performance.cjs && node tools/check-reading.cjs",
+    "check": "node tools/check-site.cjs && node tools/check-performance.cjs && node tools/check-reading.cjs && node tools/check-topics.cjs",
     "prebuild": "node tools/vendor.cjs",
     "preserver": "node tools/vendor.cjs",
     "postbuild": "node tools/optimize-site.cjs"
