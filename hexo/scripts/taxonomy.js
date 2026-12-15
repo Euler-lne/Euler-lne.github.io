@@ -1,7 +1,7 @@
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 hexo.extend.tag.register('wuyi_taxonomy', args => {
   const type = args[0] === 'categories' ? 'categories' : 'tags';
-  const items = hexo.locals.get(type).sort('name', 1).toArray();
+  const items = hexo.locals.get(type).sort('name', 1).toArray().filter(item => type !== 'categories' || !item.parent);
   if (!items.length) {
     const label = type === 'categories' ? '分类' : '标签';
     const icon = type === 'categories' ? 'folder-open' : 'tags';

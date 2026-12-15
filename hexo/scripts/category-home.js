@@ -35,7 +35,8 @@ hexo.extend.tag.register('notes_topic', args => {
   const roots=hexo.locals.get('categories').filter(c=>c.name===group.root&&!c.parent).toArray();
   const children=categories.filter(c=>roots.some(root=>c.parent===root._id));
   const grid=children.length?'<div class="topic-grid">'+children.map(c=>`<a class="topic-card" href="/${escapeHtml(c.path)}"><strong>${escapeHtml(c.name)}</strong><span>${c.length} 篇文章</span></a>`).join('')+'</div>':'';
-  const list=posts.length?'<ul class="topic-articles">'+posts.map(p=>`<li><a href="/${escapeHtml(p.path.replace(/^\/+/, ""))}">${escapeHtml(p.title)}</a></li>`).join('')+'</ul>':'<p class="topic-empty">这里收藏游戏与代码的学习记录，新的文章会陆续来到这里。</p>';
+  const direct=posts.filter(p=>!p.categories.toArray().some(c=>children.some(child=>child._id===c._id)));
+  const list=direct.length?'<ul class="topic-articles">'+direct.map(p=>`<li><a href="/${escapeHtml(p.path.replace(/^\/+/, ""))}">${escapeHtml(p.title)}</a></li>`).join('')+'</ul>':children.length?'':'<p class="topic-empty">这里收藏游戏与代码的学习记录，新的文章会陆续来到这里。</p>';
   return `<div class="note-lead"><span class="note-eyebrow">${group.label}</span><p>${group.description}</p></div>${grid}${list}`;
 });
 hexo.extend.injector.register('head_end','<link rel="stylesheet" href="/assets/home-categories.css">');

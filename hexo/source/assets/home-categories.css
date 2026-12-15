@@ -17,3 +17,5 @@
 .topic-articles{line-height:2.1}.topic-empty{padding:28px;border:1px dashed #526576;border-radius:12px;color:#8fa1b7}
 @media(max-width:900px){.home-category-grid{grid-template-columns:1fr}.home-category{min-height:240px;padding:28px}.home-category-icon{margin-bottom:16px}.home-category-heading h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.home-category{transition:none}.home-category:hover,.home-category:focus-visible{transform:none}}
+
+.category-breadcrumb{margin-bottom:24px;font-size:14px;line-height:2;color:#8fa1b7}.category-breadcrumb a{color:#27d9bf}.project-category-grid{margin:24px 0}.project-category-grid .topic-card{min-height:100px}.project-category-grid .topic-card span{display:block;margin-top:10px;font-size:13px}
