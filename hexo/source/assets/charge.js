@@ -194,6 +194,8 @@
 
 // 共用 Butterfly 的原生切换，保留持久化和 Giscus 主题同步。
 (() => {
+  const bundledIcons = null; // 构建时内联小图标，开发预览保留文件路径。
+  const iconUrl = name => bundledIcons?.[name] || `/assets/icons/${name}.svg`;
   const nav = document.querySelector('#nav');
   const toggle = document.createElement('button');
   toggle.type = 'button'; toggle.className = 'fox-theme-toggle';
@@ -201,7 +203,7 @@
   nav?.append(toggle);
   const sync = () => {
     const dark = document.documentElement.dataset.theme === 'dark';
-    toggle.innerHTML = `<span class="fox-icon" style="--fox-icon:url('/assets/icons/${dark ? 'sun' : 'moon'}.svg')"></span><span>${dark ? '亮色' : '暗色'}</span>`;
+    toggle.innerHTML = `<span class="fox-icon" style="--fox-icon:url('${iconUrl(dark ? 'sun' : 'moon')}')"></span><span>${dark ? '亮色' : '暗色'}</span>`;
     toggle.setAttribute('aria-label', dark ? '切换到亮色主题' : '切换到暗色主题');
     document.querySelectorAll('img').forEach(img => {
       if (/\/(avatar|logo|pixel-world|fox-avatar-(dark|light))\.svg(?:$|\?)/.test(img.getAttribute('src') || '')) {
@@ -214,6 +216,6 @@
   const map = {'gamepad':'cube','code':'chip','terminal':'chip','feather-pointed':'spark','lightbulb':'spark','house':'home','home':'home','box-archive':'archive','archive':'archive','book-open':'archive','folder-open':'folder','folder':'folder','tags':'tag','tag':'tag','comment-dots':'message','comments':'message','user':'user','camera':'camera','music':'music','film':'film','link':'link','search':'search','magnifying-glass':'search','bars':'menu','chevron-up':'up','arrow-up':'up','bolt':'bolt'};
   document.querySelectorAll('i[class*="fa-"]').forEach(icon => {
     const name = [...icon.classList].map(c => map[c.replace(/^fa-/, '')]).find(Boolean);
-    if (name) {icon.classList.add('fox-icon');icon.style.setProperty('--fox-icon', `url('/assets/icons/${name}.svg')`);}
+    if (name) {icon.classList.add('fox-icon');icon.style.setProperty('--fox-icon', `url('${iconUrl(name)}')`);}
   });
 })();
