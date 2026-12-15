@@ -1,0 +1,67 @@
+/* 电荷灵狐：同一品牌下的夜航 / 白昼控制台。 */
+:root{color-scheme:light;--charge:#007d6b;--charge-bright:#09b599;--ink:#15333d;--muted:#56727b;--paper:#f0f6f7;--surface:#fff;--surface-soft:#eaf3f3;--line:#cbdfe1;--card-bg:#fff;--font-color:#15333d;--text-highlight-color:#15333d;--light-grey:#526e76;--white:#fff;--fox-glow:rgba(0,158,133,.1);--fox-grid:url('/assets/fox-grid-light.svg')}
+[data-theme=dark]{color-scheme:dark;--charge:#4ee7c3;--charge-bright:#4ee7c3;--ink:#e3f3f5;--muted:#94acba;--paper:#09131e;--surface:#101f2c;--surface-soft:#142835;--line:#29434e;--card-bg:#101f2c;--font-color:#e3f3f5;--text-highlight-color:#e3f3f5;--light-grey:#94acba;--fox-glow:rgba(78,231,195,.1);--fox-grid:url('/assets/fox-grid-dark.svg')}
+body{background:var(--paper);color:var(--ink)}
+#page-header,#footer{background-image:var(--fox-grid)!important;background-color:var(--paper)!important;color:var(--ink)}
+#page-header:before,#footer:before{background:transparent!important}
+#page-header.full_page{height:620px;min-height:620px;max-height:none;background-size:cover;overflow:hidden;border-bottom:1px solid var(--line)}
+#page-header.full_page:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 76% 44%,var(--fox-glow),transparent 45%)}
+#nav{gap:18px;border-bottom:1px solid var(--line);color:var(--ink)!important;background:transparent}
+#nav a,#nav .site-page,#nav .site-name,#toggle-menu{color:var(--ink)!important;text-shadow:none!important}
+#nav #blog-info .nav-site-title .site-name{font-size:19px;letter-spacing:.02em}
+#nav #blog-info img{height:42px;width:42px;object-fit:contain}
+#nav .menus_items .menus_item .menus_item_child{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+#page-header.nav-fixed #nav{background:var(--surface)!important;box-shadow:0 4px 24px var(--fox-glow)}
+.fox-theme-toggle{display:flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;height:34px;padding:0 11px;border:1px solid var(--line);background:var(--surface-soft);border-radius:6px;color:var(--charge);font-size:12px;cursor:pointer}
+.fox-theme-toggle:hover{border-color:var(--charge);box-shadow:0 0 20px var(--fox-glow)}
+#page-header.full_page #site-info{width:min(1180px,calc(100% - 100px));top:145px;transform:translateX(-50%);pointer-events:none}
+#site-info::before{content:'BUILD / BREAK / PLAY';color:var(--charge);letter-spacing:.23em;font-size:11px}
+#page-header.full_page #site-title{font-size:clamp(42px,4.1vw,60px);line-height:1.32;white-space:pre-line;max-width:620px;margin-top:20px;background:none;color:var(--ink);text-shadow:none;letter-spacing:-.03em}
+#page-header.full_page #site-subtitle{display:none}
+.hero-description{color:var(--muted);font-size:16px;line-height:1.85;max-width:450px;margin:22px 0 25px}
+.hero-actions{pointer-events:auto;gap:12px}
+.hero-actions a{background:var(--charge)!important;border:1px solid var(--charge)!important;color:var(--paper)!important;border-radius:4px;padding:10px 20px;box-shadow:0 5px 22px var(--fox-glow);font-size:14px}
+.hero-actions a+a{background:var(--surface)!important;border-color:var(--line)!important;color:var(--ink)!important}
+.hero-actions a:hover{transform:translateY(-3px);box-shadow:0 7px 26px var(--fox-glow)}
+.hero-topics{color:var(--muted);font-size:10px;letter-spacing:.12em;margin-top:24px;gap:18px}
+.hero-topics span{border:0;background:none;padding:0;color:var(--muted)}
+.fox-portrait{position:absolute;right:max(calc((100vw - 1180px)/2 + 40px),8vw);top:160px;width:305px;height:305px;z-index:2}
+.fox-brand-avatar{width:100%;height:100%;position:relative;filter:drop-shadow(0 18px 35px var(--fox-glow));animation:fox-hover 7s ease-in-out infinite}
+.fox-orbit{position:absolute;inset:-20px;border:1px solid var(--charge);opacity:.28;transform:rotate(13deg);clip-path:polygon(0 0,30% 0,30% 2%,70% 2%,70% 0,100% 0,100% 30%,98% 30%,98% 70%,100% 70%,100% 100%,70% 100%,70% 98%,30% 98%,30% 100%,0 100%)}
+.orbit-two{inset:-38px;transform:rotate(-10deg);border-color:var(--muted);opacity:.23}
+.fox-caption{position:absolute;top:calc(100% + 43px);left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--muted);font:9px monospace;letter-spacing:.13em}
+.fox-coordinate{position:absolute;right:-24px;top:-46px;color:var(--charge);font:9px monospace;letter-spacing:.1em}
+#scroll-down .scroll-down-effects{color:var(--charge)}
+#page-header.not-home-page #site-title,#page-header.post-bg #post-info,#page-header #post-info .post-title,#page-header #post-info .post-meta{color:var(--ink)!important;text-shadow:none}
+#page-header.not-home-page,#page-header.post-bg{background-size:cover;border-bottom:1px solid var(--line)}
+#footer{border-top:1px solid var(--line)}
+#footer #footer-wrap,#footer #footer-wrap a{color:var(--muted)}
+#aside-content .avatar-img{width:112px;height:112px;border-radius:0;overflow:visible}
+#aside-content .avatar-img img{border-radius:0;object-fit:contain}
+#aside-content .avatar-img img:hover{transform:translateY(-4px);filter:drop-shadow(0 8px 15px var(--fox-glow))}
+.fox-icon{display:inline-block!important;width:1.1em;height:1.1em;min-width:1.1em;vertical-align:-.15em;background:currentColor;mask:var(--fox-icon) center/contain no-repeat;-webkit-mask:var(--fox-icon) center/contain no-repeat}
+.fox-icon:before{content:none!important}
+#category-home .home-category-heading>span{color:var(--charge)}
+#category-home .home-category-grid{gap:22px}
+#category-home .home-category{min-height:270px;background:linear-gradient(135deg,var(--surface),var(--surface-soft));border-color:var(--line);border-radius:4px 4px 24px 4px;box-shadow:0 10px 25px rgba(10,40,50,.025);padding:29px;overflow:hidden}
+#category-home .home-category:before{content:'';position:absolute;top:0;left:0;width:65px;height:2px;background:var(--charge)}
+#category-home .home-category:after{content:'+';position:absolute;right:22px;top:19px;font:18px monospace;color:var(--charge);opacity:.55}
+#category-home .home-category:hover{border-color:var(--charge);transform:translateY(-5px);box-shadow:0 12px 35px var(--fox-glow)}
+#category-home .home-category-icon{color:var(--charge);background:var(--fox-glow);border:1px solid var(--line);border-radius:4px;width:50px;height:50px;margin-bottom:22px}
+#category-home .home-category-label{color:var(--muted)}
+#category-home .home-category h2{color:var(--ink)}
+#category-home .home-category p{color:var(--muted)}
+#category-home .home-category-action{color:var(--charge);border-color:var(--line)}
+#category-home .home-category-action span{color:var(--charge)}
+#aside-content .card-widget,#archive,#page,#tag,#category,#post{border:1px solid var(--line)}
+#rightside button,.fx-toggle{background:var(--surface);color:var(--charge);border:1px solid var(--line)}
+#local-search .search-dialog{background:var(--surface);border:1px solid var(--line)}
+#nav a:focus-visible,button:focus-visible,.home-category:focus-visible{outline:2px solid var(--charge);outline-offset:4px}
+@keyframes fox-hover{50%{transform:translateY(-8px)}}
+@media(min-width:1600px){.fox-portrait{right:calc((100vw - 1180px)/2 + 65px)}}
+@media(max-width:1100px){#nav{padding-left:28px;padding-right:28px;gap:12px}.fox-portrait{width:255px;height:255px;top:185px;right:8vw}#page-header.full_page #site-title{font-size:48px}#nav .menus_item{margin-left:10px}}
+@media(max-width:850px){#page-header.full_page #site-title{font-size:43px}.fox-portrait{right:7vw;width:230px;height:230px;top:200px}.hero-description{max-width:350px}.hero-actions a{padding:10px 14px}#nav #blog-info .nav-site-title .site-name{font-size:17px}}
+@media(max-width:760px){#nav{height:72px;padding:0 20px;gap:14px}#nav #blog-info img{width:36px;height:36px}#nav .menus_items{display:none}.fox-theme-toggle{order:1;padding:0 8px}.fox-theme-toggle>span+span{display:none}#page-header.full_page{height:880px;min-height:880px}#page-header.full_page #site-info{top:120px;left:26px;width:calc(100% - 52px);transform:none}#page-header.full_page #site-title{font-size:44px;line-height:1.3;margin-top:18px}#site-info::before{font-size:10px}.hero-description{font-size:15px;margin:20px 0}.hero-topics{font-size:9px;gap:14px;margin-top:22px}.fox-portrait{width:230px;height:230px;top:550px;right:calc(50% - 115px)}.fox-caption{top:calc(100% + 30px);font-size:8px}.fox-coordinate{right:-18px;top:-35px}#category-home .home-category{min-height:245px}#page-header #site-title{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.fox-brand-avatar{animation:none}*{scroll-behavior:auto!important}.fox-portrait *,.home-category,.hero-actions a{transition:none!important}}
+
+@media(max-width:760px){#page-header.full_page #scroll-down{display:none}}

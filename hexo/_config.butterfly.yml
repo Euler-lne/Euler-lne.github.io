@@ -1,5 +1,5 @@
 nav:
-  logo: /assets/logo.svg
+  logo: /assets/fox-avatar-dark.svg
   display_title: true
   fixed: true
 menu:
@@ -16,23 +16,23 @@ menu:
   友链: /links/ || fas fa-link
   留言: /comment/ || far fa-comment-dots
   关于: /about/ || far fa-user
-favicon: /assets/favicon.svg
+favicon: /assets/fox-favicon.svg
 avatar:
-  img: /assets/avatar.svg
+  img: /assets/fox-avatar-dark.svg
   effect: false
 disable_top_img: false
 enter_transitions: false
-index_img: /assets/arena.svg
-default_top_img: /assets/arena.svg
-archive_img: /assets/arena.svg
-tag_img: /assets/arena.svg
-category_img: /assets/arena.svg
+index_img: /assets/fox-grid-dark.svg
+default_top_img: /assets/fox-grid-dark.svg
+archive_img: /assets/fox-grid-dark.svg
+tag_img: /assets/fox-grid-dark.svg
+category_img: /assets/fox-grid-dark.svg
 cover:
   index_enable: true
   aside_enable: false
   archives_enable: true
   default_cover:
-    - /assets/arena.svg
+    - /assets/fox-grid-dark.svg
 index_layout: 1
 index_post_content:
   method: 2
@@ -160,7 +160,7 @@ CDN:
 error_404:
   enable: true
   subtitle: 地图尚未加载：这个存档点不存在。
-  background: /assets/arena.svg
+  background: /assets/fox-grid-dark.svg
 beautify:
   enable: true
   field: post
@@ -181,6 +181,7 @@ inject:
   head:
     - <link rel="stylesheet" href="/assets/charge.css">
     - <link rel="stylesheet" href="/assets/integrations.css">
+    - <link rel="stylesheet" href="/assets/fox-theme.css">
   bottom:
     - <script src="/assets/charge.js" defer></script>
 display_mode: dark

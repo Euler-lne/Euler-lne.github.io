@@ -28,12 +28,13 @@
   if (hero) {
     const info = hero.querySelector('#site-info');
     const copy = document.createElement('div');
-    copy.innerHTML = '<p class="hero-description">这里是小尾巴的开发存档点。<br>记录编程、游戏开发，以及把灵感变成现实的过程。</p><div class="hero-actions"><a href="/archives/"><i class="fas fa-book-open" aria-hidden="true"></i>读取开发日志</a><a href="https://github.com/Euler-lne" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></div><div class="hero-topics"><span>GAME DEV</span><span>CODE NOTES</span><span>SIDE QUESTS</span></div>';
+    copy.innerHTML = '<p class="hero-description">游戏开发、编程实践，<br>与那些值得存档的灵感。</p><div class="hero-actions"><a href="/archives/"><i class="fas fa-book-open" aria-hidden="true"></i>进入开发笔记</a><a href="https://github.com/Euler-lne" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></div><div class="hero-topics"><span>GAME DEV</span><span>CODE NOTES</span><span>SIDE QUESTS</span></div>';
     info.append(copy);
+    info.querySelector('#site-title').textContent = '把想法，\n编译成世界。';
     const scene = document.createElement('div');
-    scene.className = 'charge-console';
+    scene.className = 'fox-portrait';
     scene.setAttribute('aria-hidden', 'true');
-    scene.innerHTML = '<div class="console-bar"><i></i><i></i><i></i><span>little-tail / world.scene</span></div><div class="console-scene"><img src="/assets/pixel-world.svg" alt=""></div><div class="console-footer"><span>&gt; building small worlds_</span><span>[-] CHARGE</span></div><span class="charge-chip">negative, but creative.</span>';
+    scene.innerHTML = '<span class="fox-orbit orbit-one"></span><span class="fox-orbit orbit-two"></span><img class="fox-brand-avatar" src="/assets/fox-avatar-dark.svg" alt=""><span class="fox-caption">NEGATIVE CHARGE / CREATIVE MIND</span><span class="fox-coordinate">TAIL.01 / ONLINE</span>';
     hero.append(scene);
   }
   document.querySelectorAll('button[title]').forEach(button => {
@@ -189,4 +190,30 @@
     syncButton(); if (!enabled) stop();
   });
   resize(); syncButton();
+})();
+
+// 共用 Butterfly 的原生切换，保留持久化和 Giscus 主题同步。
+(() => {
+  const nav = document.querySelector('#nav');
+  const toggle = document.createElement('button');
+  toggle.type = 'button'; toggle.className = 'fox-theme-toggle';
+  toggle.addEventListener('click', () => document.querySelector('#darkmode')?.click());
+  nav?.append(toggle);
+  const sync = () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    toggle.innerHTML = `<span class="fox-icon" style="--fox-icon:url('/assets/icons/${dark ? 'sun' : 'moon'}.svg')"></span><span>${dark ? '亮色' : '暗色'}</span>`;
+    toggle.setAttribute('aria-label', dark ? '切换到亮色主题' : '切换到暗色主题');
+    document.querySelectorAll('img').forEach(img => {
+      if (/\/(avatar|logo|pixel-world|fox-avatar-(dark|light))\.svg(?:$|\?)/.test(img.getAttribute('src') || '')) {
+        img.src = `/assets/fox-avatar-${dark ? 'dark' : 'light'}.svg`;
+      }
+    });
+  };
+  sync();
+  new MutationObserver(sync).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  const map = {'gamepad':'cube','code':'chip','terminal':'chip','feather-pointed':'spark','lightbulb':'spark','house':'home','home':'home','box-archive':'archive','archive':'archive','book-open':'archive','folder-open':'folder','folder':'folder','tags':'tag','tag':'tag','comment-dots':'message','comments':'message','user':'user','camera':'camera','music':'music','film':'film','link':'link','search':'search','magnifying-glass':'search','bars':'menu','chevron-up':'up','arrow-up':'up','bolt':'bolt'};
+  document.querySelectorAll('i[class*="fa-"]').forEach(icon => {
+    const name = [...icon.classList].map(c => map[c.replace(/^fa-/, '')]).find(Boolean);
+    if (name) {icon.classList.add('fox-icon');icon.style.setProperty('--fox-icon', `url('/assets/icons/${name}.svg')`);}
+  });
 })();
