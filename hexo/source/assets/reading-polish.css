@@ -51,7 +51,9 @@
 /* 用户选定：全宽工作台。 */
 .notes-reader.charge-workbench-reader main#content-inner.layout{display:block;max-width:1600px;width:calc(100% - 64px);padding:26px 0 64px;margin:0 auto}
 .notes-reader.charge-workbench-reader main#content-inner.layout>#post{width:100%!important;max-width:none;padding:0 44px 36px;border-radius:12px}
-.notes-reader.charge-workbench-reader #post-info{max-width:1600px;padding:0 48px}
+.notes-reader.charge-workbench-reader #page-header #post-info{max-width:1600px;width:calc(100% - 64px);padding:0 45px}
+/* Butterfly adds a second centered, padded container to header children. */
+.notes-reader.charge-workbench-reader #page-header #post-info>*{max-width:none;margin-left:0;margin-right:0;padding:0;text-align:left}
 .notes-reader.charge-workbench-reader #article-container{font-size:17px;line-height:1.95}
 .notes-reader.charge-workbench-reader .charge-workbench-toolbar{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin:0 -44px 30px;padding:12px 28px;background:var(--surface-soft);border-bottom:1px solid var(--line);border-radius:12px 12px 0 0;color:var(--muted)}
 .workbench-toc{position:relative;min-width:155px}
@@ -76,8 +78,8 @@
 .notes-reader.charge-workbench-reader #article-container .charge-code pre{font-size:14px;padding:22px 26px}
 .notes-reader.charge-workbench-reader #aside-content,.notes-reader.charge-workbench-reader .note-reading-toc{display:none!important}
 @media(min-width:1700px){.notes-reader.charge-workbench-reader #article-container{font-size:18px}}
-@media(max-width:900px){.notes-reader.charge-workbench-reader main#content-inner.layout{width:calc(100% - 36px);padding:20px 0 50px}.notes-reader.charge-workbench-reader main#content-inner.layout>#post{padding:0 28px 30px}.notes-reader.charge-workbench-reader .charge-workbench-toolbar{margin:0 -28px 24px;padding:10px 20px}.notes-reader.charge-workbench-reader #post-info{padding:0 30px}}
-@media(max-width:600px){.notes-reader.charge-workbench-reader main#content-inner.layout{width:calc(100% - 20px);padding:14px 0 40px}.notes-reader.charge-workbench-reader main#content-inner.layout>#post{padding:0 20px 26px}.notes-reader.charge-workbench-reader .charge-workbench-toolbar{margin:0 -20px 22px;padding:10px 14px;gap:5px 10px}.workbench-toc{min-width:138px}.workbench-series{gap:0}.workbench-series a{font-size:11px;padding:5px 7px}.workbench-series a[title="系列目录"]{display:none}.workbench-toc>nav{width:calc(100vw - 60px);left:0}.notes-reader.charge-workbench-reader #article-container{font-size:16px}.notes-reader.charge-workbench-reader #article-container .charge-code pre{padding:16px;font-size:12px}.notes-reader.charge-workbench-reader #post-info{padding:0 22px}}
+@media(max-width:900px){.notes-reader.charge-workbench-reader main#content-inner.layout{width:calc(100% - 36px);padding:20px 0 50px}.notes-reader.charge-workbench-reader main#content-inner.layout>#post{padding:0 28px 30px}.notes-reader.charge-workbench-reader .charge-workbench-toolbar{margin:0 -28px 24px;padding:10px 20px}.notes-reader.charge-workbench-reader #page-header #post-info{width:calc(100% - 36px);padding:0 29px}}
+@media(max-width:600px){.notes-reader.charge-workbench-reader #page-header.post-bg{min-height:238px}.notes-reader.charge-workbench-reader main#content-inner.layout{width:calc(100% - 20px);padding:14px 0 40px}.notes-reader.charge-workbench-reader main#content-inner.layout>#post{padding:0 20px 26px}.notes-reader.charge-workbench-reader .charge-workbench-toolbar{margin:0 -20px 22px;padding:10px 14px;gap:5px 10px}.workbench-toc{min-width:138px}.workbench-series{gap:0}.workbench-series a{font-size:11px;padding:5px 7px}.workbench-series a[title="系列目录"]{display:none}.workbench-toc>nav{width:calc(100vw - 60px);left:0}.notes-reader.charge-workbench-reader #article-container{font-size:16px}.notes-reader.charge-workbench-reader #article-container .charge-code pre{padding:16px;font-size:12px}.notes-reader.charge-workbench-reader #page-header #post-info{width:calc(100% - 20px);padding:0 21px}}
 @media(prefers-reduced-motion:reduce){.workbench-toc-chevron{transition:none!important}}
 
 .notes-reader #article-container .onenote-article .charge-code pre{background:transparent;border:0;border-radius:0;color:#24374a;margin:0;padding:22px 26px;font:14px/1.85 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
