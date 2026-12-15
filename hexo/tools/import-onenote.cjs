@@ -128,6 +128,8 @@ for(const p of all) {
       if(node.name==='img'){
         const url=old['data-fullres-src']||old.src||'';const match=url.match(/\/resources\/([^/]+)\/\$value/);
         if(!match){dom.removeElement(node);return;}
+        // Verified 1x1 blank BMP from copied note markup, not an illustration.
+        if(assets[match[1]]?.sha256==='52fe9ea2545e2a029f9d173ac219441db36dca2e80be55313d5465086d7f8c4c'){dom.removeElement(node);return;}
         const number=resources.length+1;resources.push({number,resource_id:match[1],mime_type:old['data-fullres-src-type']||old['data-src-type']});
         const asset=assets[match[1]];
         if(asset&&fs.existsSync(path.join(input,'assets',asset.file))){

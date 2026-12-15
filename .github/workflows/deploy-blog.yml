@@ -32,6 +32,9 @@ jobs:
       - name: Check routes and assets
         run: npm run check
         working-directory: hexo
+      - name: Reject blank note images
+        run: node tools/check-onenote-images.cjs
+        working-directory: hexo
       - uses: actions/upload-pages-artifact@v3
         with:
           path: hexo/public
