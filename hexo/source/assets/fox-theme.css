@@ -65,3 +65,5 @@ body{background:var(--paper);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.fox-brand-avatar{animation:none}*{scroll-behavior:auto!important}.fox-portrait *,.home-category,.hero-actions a{transition:none!important}}
 
 @media(max-width:760px){#page-header.full_page #scroll-down{display:none}}
+#category-home .home-category-icon .fa-bolt{--fox-icon:url('/assets/icons/spark.svg')!important}
+@media(min-width:761px) and (max-width:1000px){#nav .menus_items{display:none!important}#nav #toggle-menu{display:inline-block!important}#nav #blog-info{flex-shrink:0}#nav #menus{margin-left:auto}}
