@@ -1,0 +1,85 @@
+/* 阅读组件：一层容器、清晰表头、可复制代码。 */
+.notes-reader #article-container .onenote-article .table-wrap{padding:0;margin:26px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:auto;box-shadow:none}
+.notes-reader #article-container .onenote-article table.charge-table{width:100%;min-width:600px;margin:0;border:0;border-collapse:separate;border-spacing:0;table-layout:auto;font-size:14px;line-height:1.75;overflow:visible}
+.notes-reader #article-container .onenote-article table.charge-table :is(th,td){border:0;border-bottom:1px solid var(--line);padding:14px 18px;text-align:left;vertical-align:top;background:transparent;word-break:normal;overflow-wrap:normal;min-width:120px}
+.notes-reader #article-container .onenote-article table.charge-table th{background:var(--surface-soft);color:var(--ink);font-weight:650;font-size:12px;letter-spacing:.03em;white-space:nowrap;border-bottom:1px solid var(--line)}
+.notes-reader #article-container .onenote-article table.charge-table tr:last-child td{border-bottom:0}
+.notes-reader #article-container .onenote-article table.charge-table td+td{border-left:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
+.notes-reader #article-container .onenote-article table.charge-table tr:nth-child(odd) td{background:color-mix(in srgb,var(--surface-soft) 30%,transparent)}
+.notes-reader #article-container .onenote-article table.charge-table tbody tr:hover td{background:var(--fox-glow)}
+.notes-reader #article-container .onenote-article table.charge-table p{margin:0;line-height:1.8}
+.notes-reader #article-container .onenote-article table.charge-table p+p{margin-top:6px}
+.notes-reader #article-container .onenote-article table.charge-table code.note-identifier{white-space:nowrap;overflow-wrap:normal;word-break:normal;font:12px/1.8 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:3px 6px;background:var(--surface-soft);color:var(--charge);border:1px solid var(--line);border-radius:4px;font-weight:500}
+.notes-reader #article-container .note-callout{margin:24px 0;padding:16px 20px;border:0;border-left:3px solid var(--charge);border-radius:0 8px 8px 0;background:var(--surface-soft);font-size:15px;line-height:1.9}
+.notes-reader #article-container .note-callout p{margin:0}.notes-reader #article-container .note-callout p+p{margin-top:10px}
+#article-container .charge-code{position:relative;margin:26px 0 30px;border:1px solid var(--line);border-radius:10px;background:#f6f9fc;overflow:hidden;max-width:100%;letter-spacing:0}
+[data-theme=dark] #article-container .charge-code{background:#0c1825}
+#article-container .charge-code-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 14px;border-bottom:1px solid var(--line);background:var(--surface-soft);color:var(--muted);font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.charge-code-language{display:flex;gap:9px;align-items:center;font-weight:600}.charge-code-language>span{color:var(--charge);font-size:14px}
+#article-container .charge-code-copy{display:inline-flex;align-items:center;gap:6px;min-height:30px;cursor:pointer;color:var(--muted);font:12px/1.5 inherit;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:4px 9px;transition:color .15s,border-color .15s}
+#article-container .charge-code-copy svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#article-container .charge-code-copy:hover,#article-container .charge-code-copy[data-copied]{color:var(--charge);border-color:var(--charge)}
+#article-container .onenote-article .charge-code pre,#article-container .charge-code pre{display:block;margin:0;padding:20px 22px;border:0;border-radius:0;background:transparent;color:#24374a;overflow:auto;white-space:pre;word-break:normal;overflow-wrap:normal;font:13px/1.85 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:4;max-width:100%;max-height:620px}
+[data-theme=dark] #article-container .charge-code pre{color:#d0e0ed}
+#article-container .charge-code pre code{padding:0;margin:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;white-space:pre;word-break:normal;overflow-wrap:normal}
+.charge-code-status{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#article-container .charge-code .hljs-comment,#article-container .charge-code .hljs-quote{color:#67837b;font-style:normal}
+#article-container .charge-code .hljs-keyword,#article-container .charge-code .hljs-selector-tag,#article-container .charge-code .hljs-meta{color:#8954ac}
+#article-container .charge-code .hljs-string,#article-container .charge-code .hljs-regexp{color:#11725c}
+#article-container .charge-code .hljs-number,#article-container .charge-code .hljs-literal{color:#ae5a23}
+#article-container .charge-code .hljs-type,#article-container .charge-code .hljs-title,#article-container .charge-code .hljs-built_in{color:#1c669c}
+[data-theme=dark] #article-container .charge-code .hljs-comment{color:#78999c}
+[data-theme=dark] #article-container .charge-code .hljs-keyword,[data-theme=dark] #article-container .charge-code .hljs-meta{color:#c2a2ed}
+[data-theme=dark] #article-container .charge-code .hljs-string{color:#87c9a5}
+[data-theme=dark] #article-container .charge-code .hljs-number,[data-theme=dark] #article-container .charge-code .hljs-literal{color:#eab78e}
+[data-theme=dark] #article-container .charge-code .hljs-type,[data-theme=dark] #article-container .charge-code .hljs-title,[data-theme=dark] #article-container .charge-code .hljs-built_in{color:#8cbde1}
+/* 分类/归档不重复使用品牌头像；文字列表更适合技术文档。 */
+.article-sort-title{padding-left:0!important;font-size:24px!important;font-weight:650}
+.article-sort-title:before,.article-sort-title:after,.article-sort-item:before{display:none!important}
+.article-sort{border:0!important;margin-left:0!important;padding-left:0!important}
+.article-sort-item.no-article-cover:not(.year){height:auto!important;min-height:92px;margin:0 0 12px;padding:17px 20px;border:1px solid var(--line);border-radius:9px;background:var(--surface);transition:border-color .2s,background .2s;box-shadow:none}
+.article-sort-item.no-article-cover:not(.year):hover{border-color:var(--charge);background:var(--surface-soft)}
+.article-sort-item.no-article-cover .article-sort-item-info{padding:0!important}
+.article-sort-item-time{font:11px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace!important;color:var(--muted)!important;letter-spacing:.04em}
+.article-sort-item-time i{display:none}
+.article-sort-item-title{font-size:16px!important;line-height:1.7!important;color:var(--ink)!important;font-weight:550}
+.article-sort-item.year{font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace!important;letter-spacing:.12em;color:var(--charge);height:auto;margin:28px 0 14px}
+@media(max-width:600px){.notes-reader #article-container .onenote-article table.charge-table{min-width:560px;font-size:13px}.notes-reader #article-container .onenote-article table.charge-table :is(td,th){padding:12px 14px}#article-container .charge-code pre{padding:16px;font-size:12px}.article-sort-title{font-size:21px!important}.article-sort-item.no-article-cover:not(.year){padding:15px 16px}.article-sort-item-title{font-size:15px!important}}
+/* Butterfly 在浏览器中给表格再次套容器，内层不重复画框。 */
+.notes-reader #article-container .onenote-article .table-wrap .table-wrap{padding:0;margin:0;border:0;border-radius:0;overflow:visible;background:transparent}
+
+/* 用户选定：全宽工作台。 */
+.notes-reader.charge-workbench-reader main#content-inner.layout{display:block;max-width:1600px;width:calc(100% - 64px);padding:26px 0 64px;margin:0 auto}
+.notes-reader.charge-workbench-reader main#content-inner.layout>#post{width:100%!important;max-width:none;padding:0 44px 36px;border-radius:12px}
+.notes-reader.charge-workbench-reader #post-info{max-width:1600px;padding:0 48px}
+.notes-reader.charge-workbench-reader #article-container{font-size:17px;line-height:1.95}
+.notes-reader.charge-workbench-reader .charge-workbench-toolbar{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin:0 -44px 30px;padding:12px 28px;background:var(--surface-soft);border-bottom:1px solid var(--line);border-radius:12px 12px 0 0;color:var(--muted)}
+.workbench-toc{position:relative;min-width:155px}
+.workbench-toc>summary{display:flex;align-items:center;gap:9px;list-style:none;font-size:13px;color:var(--ink);cursor:pointer;min-height:32px}
+.workbench-toc>summary::-webkit-details-marker{display:none}
+.workbench-toc>summary>svg{width:17px;height:17px;fill:none;stroke:var(--charge);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.workbench-toc-count{font:10px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);padding:2px 6px;border:1px solid var(--line);border-radius:4px}
+.workbench-toc>summary>svg.workbench-toc-chevron{width:13px;height:13px;stroke:var(--muted);transition:transform .2s}
+.workbench-toc[open]>summary>svg.workbench-toc-chevron{transform:rotate(180deg)}
+.workbench-toc>nav{position:absolute;top:calc(100% + 14px);left:0;width:min(560px,calc(100vw - 110px));max-height:65vh;overflow-y:auto;padding:14px 18px;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:0 12px 35px rgba(12,35,45,.12);z-index:20;overscroll-behavior:contain}
+.workbench-toc ol{list-style:none;margin:0;padding:0}
+.workbench-toc li{margin:0}
+.workbench-toc li a{display:block;font-size:13px;line-height:1.6;padding:8px 10px;color:var(--muted);border-radius:4px;transition:color .15s,background .15s}
+.workbench-toc li a:hover,.workbench-toc li a:focus-visible{color:var(--charge);background:var(--surface-soft)}
+.workbench-toc .workbench-toc-sub a{padding-left:24px;font-size:12px}
+.workbench-series{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.workbench-series a{padding:5px 10px;font-size:12px;color:var(--muted);border:1px solid transparent;border-radius:5px;min-height:32px;display:inline-flex;align-items:center}
+.workbench-series a:hover{color:var(--charge);border-color:var(--line);background:var(--surface)}
+.workbench-label{font:10px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--charge);letter-spacing:.12em}
+.notes-reader.charge-workbench-reader #article-container .note-lead{padding:16px 20px;margin-bottom:18px}
+.notes-reader.charge-workbench-reader #article-container .note-editorial{margin-bottom:26px}
+.notes-reader.charge-workbench-reader #article-container .charge-code pre{font-size:14px;padding:22px 26px}
+.notes-reader.charge-workbench-reader #aside-content,.notes-reader.charge-workbench-reader .note-reading-toc{display:none!important}
+@media(min-width:1700px){.notes-reader.charge-workbench-reader #article-container{font-size:18px}}
+@media(max-width:900px){.notes-reader.charge-workbench-reader main#content-inner.layout{width:calc(100% - 36px);padding:20px 0 50px}.notes-reader.charge-workbench-reader main#content-inner.layout>#post{padding:0 28px 30px}.notes-reader.charge-workbench-reader .charge-workbench-toolbar{margin:0 -28px 24px;padding:10px 20px}.notes-reader.charge-workbench-reader #post-info{padding:0 30px}}
+@media(max-width:600px){.notes-reader.charge-workbench-reader main#content-inner.layout{width:calc(100% - 20px);padding:14px 0 40px}.notes-reader.charge-workbench-reader main#content-inner.layout>#post{padding:0 20px 26px}.notes-reader.charge-workbench-reader .charge-workbench-toolbar{margin:0 -20px 22px;padding:10px 14px;gap:5px 10px}.workbench-toc{min-width:138px}.workbench-series{gap:0}.workbench-series a{font-size:11px;padding:5px 7px}.workbench-series a[title="系列目录"]{display:none}.workbench-toc>nav{width:calc(100vw - 60px);left:0}.notes-reader.charge-workbench-reader #article-container{font-size:16px}.notes-reader.charge-workbench-reader #article-container .charge-code pre{padding:16px;font-size:12px}.notes-reader.charge-workbench-reader #post-info{padding:0 22px}}
+@media(prefers-reduced-motion:reduce){.workbench-toc-chevron{transition:none!important}}
+
+.notes-reader #article-container .onenote-article .charge-code pre{background:transparent;border:0;border-radius:0;color:#24374a;margin:0;padding:22px 26px;font:14px/1.85 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme=dark].notes-reader #article-container .onenote-article .charge-code pre{color:#d0e0ed}
+@media(max-width:600px){.notes-reader #article-container .onenote-article .charge-code pre{padding:16px;font-size:12px}}

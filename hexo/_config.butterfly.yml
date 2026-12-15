@@ -30,7 +30,7 @@ category_img: /assets/fox-grid-dark.svg
 cover:
   index_enable: true
   aside_enable: false
-  archives_enable: true
+  archives_enable: false
   default_cover:
     - /assets/fox-grid-dark.svg
 index_layout: 1

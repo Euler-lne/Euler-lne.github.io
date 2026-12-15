@@ -37,7 +37,7 @@ const report = {fonts:{},images:{count:0,before:0,after:0},css:{},javascript:{}}
     report.fonts[name]={before:input.length,after:output.length};
   }
   // 各页面保留相同核心缓存，仅首页分类/笔记样式按需载入。
-  const styles = ['css/index.css','vendor/fontawesome/css/all.min.css','assets/charge.css','assets/integrations.css','assets/fox-theme.css'];
+  const styles = ['css/index.css','vendor/fontawesome/css/all.min.css','assets/charge.css','assets/integrations.css','assets/fox-theme.css','assets/reading-polish.css'];
   const core=styles.map(f=> read(f).replace(/url\((['"]?)([^)'"\s]+)\1\)/g,(m,q,url)=> /^(?:data:|https?:|\/|#)/.test(url)?m:`url("${path.posix.resolve('/',path.posix.dirname(f),url)}")`)).join('\n');
   const result = new CleanCSS({level:1,rebase:false,format:false}).minify(core);
   if(result.errors.length)throw new Error(result.errors.join('\n'));

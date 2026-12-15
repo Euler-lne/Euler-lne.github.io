@@ -8,7 +8,7 @@
     "clean": "hexo clean",
     "build": "hexo clean && hexo generate",
     "server": "hexo server --ip 127.0.0.1",
-    "check": "node tools/check-site.cjs && node tools/check-performance.cjs",
+    "check": "node tools/check-site.cjs && node tools/check-performance.cjs && node tools/check-reading.cjs",
     "prebuild": "node tools/vendor.cjs",
     "preserver": "node tools/vendor.cjs",
     "postbuild": "node tools/optimize-site.cjs"
@@ -35,7 +35,8 @@
     "hexo-server": "3.0.0",
     "hexo-theme-butterfly": "5.7.3",
     "medium-zoom": "1.1.0",
-    "typed.js": "3.0.0"
+    "typed.js": "3.0.0",
+    "highlight.js": "11.12.0"
   },
   "devDependencies": {
     "clean-css": "5.3.3",

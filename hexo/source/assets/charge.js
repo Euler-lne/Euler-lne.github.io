@@ -219,3 +219,31 @@
     if (name) {icon.classList.add('fox-icon');icon.style.setProperty('--fox-icon', `url('${iconUrl(name)}')`);}
   });
 })();
+
+// 复制正文代码区；权限不可用时提供手动选中，不虚报复制成功。
+(() => {
+  document.querySelectorAll('.charge-code-copy').forEach(button => {
+    button.addEventListener('click', async () => {
+      const block=button.closest('.charge-code');
+      const code=block.querySelector('pre code');
+      const status=block.querySelector('.charge-code-status');
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        button.dataset.copied='true';button.querySelector('span').textContent='已复制';status.textContent='代码已复制';
+        setTimeout(()=>{delete button.dataset.copied;button.querySelector('span').textContent='复制';},1800);
+      } catch {
+        const selection=window.getSelection();const range=document.createRange();range.selectNodeContents(code);selection.removeAllRanges();selection.addRange(range);
+        button.querySelector('span').textContent='已选中';status.textContent='请按 Command+C 或 Ctrl+C 复制代码';
+      }
+    });
+  });
+})();
+
+// 折叠目录选中后收起；支持 Escape 关闭并返回触发器。
+(() => {
+  const toc=document.querySelector('.workbench-toc');
+  if(!toc)return;
+  toc.querySelectorAll('nav a').forEach(link=>link.addEventListener('click',()=>{toc.open=false;}));
+  toc.addEventListener('keydown',event=>{if(event.key==='Escape'&&toc.open){toc.open=false;toc.querySelector('summary').focus();}});
+  document.addEventListener('click',event=>{if(toc.open&&!toc.contains(event.target))toc.open=false;});
+})();
