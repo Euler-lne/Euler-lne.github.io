@@ -19,7 +19,7 @@ comments: false
 
 ## 联机入口
 
-GitHub 账号是 [Euler-lne](https://github.com/Euler-lne)。关于文章的讨论、技术交流或友链申请，都可以从 [留言页](/comment/) 开始。
+英文名是 **Euler-len**，可以在 [GitHub](https://github.com/Euler-lne) 找到我。关于文章的讨论、技术交流或友链申请，都可以从 [留言页](/comment/) 开始。
 
 ## 订阅下一次更新
 
