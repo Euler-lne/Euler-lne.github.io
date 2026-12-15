@@ -49,6 +49,9 @@
 .notes-reader #article-container .onenote-article .table-wrap .table-wrap{padding:0;margin:0;border:0;border-radius:0;overflow:visible;background:transparent}
 
 /* 用户选定：全宽工作台。 */
+/* Keep the isolated header above filtered images and positioned article UI.
+   Search, mobile menus and the image lightbox retain their higher modal layers. */
+.notes-reader #page-header.post-bg{z-index:90}
 .notes-reader.charge-workbench-reader main#content-inner.layout{display:block;max-width:1600px;width:calc(100% - 64px);padding:26px 0 64px;margin:0 auto}
 .notes-reader.charge-workbench-reader main#content-inner.layout>#post{width:100%!important;max-width:none;padding:0 44px 36px;border-radius:12px}
 .notes-reader.charge-workbench-reader #page-header #post-info{max-width:1600px;width:calc(100% - 64px);padding:0 45px}
