@@ -61,15 +61,15 @@ cover: /assets/arena.svg
 
 ## 评论与留言
 
-目前留言页跳转到仓库 Issues，需要访问者登录 GitHub；请在仓库 Settings → General → Features 确认 Issues 已开启。
+已接入 Giscus，评论保存在博客仓库的 GitHub Discussions / Announcements 分类。文章页和留言页支持 GitHub 登录评论、回复及表情回应；评论区跟随深浅色模式，并延迟加载。Issues 保留为备用交流入口。
 
-站内评论未启用。若使用 Giscus：先在 GitHub 为此仓库启用 Discussions，并通过 https://giscus.app/ 安装应用、选择仓库和讨论分类；然后在 `_config.butterfly.yml` 设置 `comments.use: Giscus`，根据主题原配置的 `giscus` 字段填写实际 `repo_id`、`category_id` 等。不要使用虚假的配置，也不要在仓库内提交访问令牌。Giscus 是可选外部服务，未配置时不加载评论脚本。
+相册、音乐、影视和友链由 `hexo/source/_data/collections.yml` 管理；数据当前为空，不包含虚构收藏。具体字段与重新配置评论的方法见 [接入说明](hexo/INTEGRATIONS.md)。
 
 不再显示无法可靠读取的访问量；如以后需要统计，再接入选定服务。
 
 ## 发布到原来的 GitHub Pages
 
-本次改动保存在本地分支，尚未推送或改变线上网站。
+正式站使用 GitHub Actions 发布。修改源码后构建检查，再推送到 `main`；不要直接编辑生成的 HTML。
 
 首次启用：
 
@@ -100,7 +100,7 @@ cover: /assets/arena.svg
 
 ## 双窗口内容协作
 
-公共界面由界面窗口维护；OneNote 正文、图片、导入工具及 `notes.css` 由内容窗口维护。当前导入笔记保存在 `source/_drafts/`，尚未完整同步配图，禁止使用 `--draft` 发布。正式构建保持 `render_drafts: false`。私有原始资料 `onenote-import/` 不进入公开仓库；导入工具在迁移目录后须显式指定原始资料目录。
+公共界面由界面窗口维护；OneNote 正文、图片、导入工具及 `notes.css` 由内容窗口维护。已发布的完整笔记保存在 `source/_posts/`；未完成笔记留在 `source/_drafts/`，禁止使用 `--draft` 发布。正式构建保持 `render_drafts: false`。私有原始资料 `onenote-import/` 不进入公开仓库；导入工具在迁移目录后须显式指定原始资料目录。
 
 ## 首页与文章完整性
 
@@ -111,7 +111,7 @@ OneNote 原图先存放在网站 source 之外的私有目录。只有正文、�
 
 ### OneNote 全文整理预览
 
-游戏笔记已逐页匹配294页，283篇有内容的原页已经转为完整正文草稿，11个空页有线上核查记录。当前765次配图引用已对应真实原图，1190次待补齐；尚未公开发布。草稿预览使用独立临时目录和端口4001，入口 `/games/`；预览首页大分类可进入这些草稿。正式构建保持 `render_drafts: false`，不会显示尚未完成的笔记或私有原图。
+游戏笔记已逐页匹配294页，11个空页不发布，282篇图文完整的学习记录已发布。《勇士传说 / 攻击判定》仍缺8张配图，保留为草稿。技术审校持续进行，学习记录并不代表全部技术内容已经审核完成。正式构建保持 `render_drafts: false`，不会显示未完成笔记或私有原始资料。
 
 `onenote-import/` 是忽略的私有原文、原图和审改资料；不要纳入版本控制或复制到 `source/`。重新生成草稿需要该私有目录：`node hexo/tools/import-onenote.cjs /absolute/path/to/onenote-import`。`local-onenote-source.cjs` 和 `apply-note-edits.cjs` 是导入工具依赖，不属于 Hexo 自动执行插件。
 

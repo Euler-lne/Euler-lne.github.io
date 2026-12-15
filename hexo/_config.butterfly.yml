@@ -31,7 +31,8 @@ cover:
   index_enable: true
   aside_enable: false
   archives_enable: true
-  default_cover: [/assets/arena.svg]
+  default_cover:
+    - /assets/arena.svg
 index_layout: 1
 index_post_content:
   method: 2
@@ -102,7 +103,7 @@ aside:
     enable: true
     limit: 5
     sort: date
-    sort_order:
+    sort_order: null
   card_categories:
     enable: false
   card_tags:
@@ -119,7 +120,7 @@ footer:
   owner:
     enable: true
     since: 2024
-  custom_text: '<a href="/atom.xml">RSS 订阅</a><span class="footer-divider">/</span><a href="/archives/">文章归档</a><span class="footer-divider">/</span><a href="/about/">关于小尾巴</a><br><span class="footer-motto">KEEP CODING. KEEP PLAYING.</span>'
+  custom_text: <a href="/atom.xml">RSS 订阅</a><span class="footer-divider">/</span><a href="/archives/">文章归档</a><span class="footer-divider">/</span><a href="/about/">关于小尾巴</a><br><span class="footer-motto">KEEP CODING. KEEP PLAYING.</span>
   copyright:
     enable: true
     version: true
@@ -141,7 +142,8 @@ search:
     top_n_per_article: 3
     unescape: false
 comments:
-  use:
+  use: Giscus
+  lazyload: true
 lightbox: medium_zoom
 font:
   global_font_size: 16px
@@ -162,7 +164,7 @@ error_404:
 beautify:
   enable: true
   field: post
-  title-prefix-icon: '\f02e'
+  title-prefix-icon: \f02e
 theme_color:
   enable: true
   main: '#27d9bf'
@@ -177,8 +179,22 @@ theme_color:
   scrollbar_color: '#425373'
 inject:
   head:
-    - '<link rel="stylesheet" href="/assets/charge.css">'
+    - <link rel="stylesheet" href="/assets/charge.css">
+    - <link rel="stylesheet" href="/assets/integrations.css">
   bottom:
-    - '<script src="/assets/charge.js" defer></script>'
-
+    - <script src="/assets/charge.js" defer></script>
 display_mode: dark
+giscus:
+  repo: Euler-lne/Euler-lne.github.io
+  repo_id: R_kgDOLasHkg
+  category_id: DIC_kwDOLasHks4DNgRp
+  light_theme: light
+  dark_theme: transparent_dark
+  option:
+    data-mapping: pathname
+    data-strict: '1'
+    data-lang: zh-CN
+    data-reactions-enabled: '1'
+    data-emit-metadata: '0'
+    data-input-position: top
+    data-loading: lazy

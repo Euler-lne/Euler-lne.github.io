@@ -9,6 +9,9 @@ for (const name of files) {
   const html = fs.readFileSync(path.join(root, name), 'utf8');
   if (/https?:\/\/example\.com|github\.com\/xxxxxx|{%\s*wuyi_/.test(html)) failures.push(`${name}: 默认占位配置或未渲染模板`);
   if (!html.includes('https://euler-lne.github.io/')) failures.push(`${name}: 缺少正式站点地址`);
+  for (const match of html.matchAll(/<a\b[^>]*\bhref=["'](\/\/[^"']+)["']/g)) {
+    failures.push(`${name}: 导航链接以双斜杠开头，会跳向其他域名 ${match[1]}`);
+  }
   for (const match of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/g)) {
     const ref = match[1].replaceAll('&amp;', '&');
     if (/^(https?:|\/\/|data:|mailto:|javascript:|#)/.test(ref)) continue;

@@ -1,0 +1,9 @@
+# 以下均为空，填写本人拥有或获授权的真实内容后会自动显示。
+# 相册：title, image（/images/... 或 https://...）, caption（可选）
+photos: []
+# 音乐：title, artist（可选）, audio（合法音频文件地址，可选）, url（官方播放页，可选）
+music: []
+# 影视：title, url（官方介绍页，可选）, poster（可选）, status（想看/在看/已看）, note（可选）
+movies: []
+# 友链：title, url, description（可选）, avatar（可选）
+links: []

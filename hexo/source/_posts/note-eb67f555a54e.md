@@ -7,7 +7,7 @@ description: "勇士传说学习笔记：添加素材/素材分割。"
 categories: ["游戏开发","Unity","勇士传说"]
 tags: ["Unity","勇士传说"]
 cover: "/assets/pixel-world.svg"
-comments: false
+comments: true
 onenote_import_status: "owner_approved_learning_notes"
 note_series: "勇士传说"
 note_series_order: 1

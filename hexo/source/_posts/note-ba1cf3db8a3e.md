@@ -7,7 +7,7 @@ description: "unity学习笔记：UnityEngine.EventSystems。"
 categories: ["游戏开发","Unity","界面与交互"]
 tags: ["Unity","unity"]
 cover: "/assets/pixel-world.svg"
-comments: false
+comments: true
 onenote_import_status: "owner_approved_learning_notes"
 note_series: "unity"
 note_series_order: 21

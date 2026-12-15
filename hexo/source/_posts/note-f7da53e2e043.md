@@ -7,7 +7,7 @@ description: "小狐狸学习笔记：灯光和视觉差。"
 categories: ["游戏开发","Unity","小狐狸"]
 tags: ["Unity","小狐狸"]
 cover: "/assets/pixel-world.svg"
-comments: false
+comments: true
 onenote_import_status: "owner_approved_learning_notes"
 note_series: "小狐狸"
 note_series_order: 10

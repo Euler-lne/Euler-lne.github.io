@@ -7,7 +7,7 @@ description: "Godot学习笔记：简单网络游戏模板详细图解。"
 categories: ["游戏开发","Godot"]
 tags: ["Godot","Godot"]
 cover: "/assets/pixel-world.svg"
-comments: false
+comments: true
 onenote_import_status: "owner_approved_learning_notes"
 note_series: "Godot"
 note_series_order: 7

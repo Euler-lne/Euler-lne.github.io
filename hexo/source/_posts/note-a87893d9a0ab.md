@@ -7,7 +7,7 @@ description: "麦田物语学习笔记：背包物品选择高亮显示和动画
 categories: ["游戏开发","Unity","麦田物语"]
 tags: ["Unity","麦田物语"]
 cover: "/assets/pixel-world.svg"
-comments: false
+comments: true
 onenote_import_status: "owner_approved_learning_notes"
 note_series: "麦田物语"
 note_series_order: 18

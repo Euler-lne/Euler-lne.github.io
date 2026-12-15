@@ -43,7 +43,8 @@ for(const page of candidates){
 // Preflight the whole batch before copying a single image or article.
 for(const {page,draft,content} of releases){
   for(const image of page.images||[]){const asset=assets[image.resource_id],dest=path.join(root,'source',asset.public_path);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(base,'assets',asset.file),dest);}
-  const dest=path.join(root,'source/_posts',path.basename(page.file));fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,content);
+  const publishedContent=content.replace(/^comments:[ \t]*false[ \t]*$/m,'comments: true');
+  const dest=path.join(root,'source/_posts',path.basename(page.file));fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,publishedContent);
   reviews[page.id]??={};reviews[page.id].published=true;reviews[page.id].published_at=new Date().toISOString();
   if(previewRelease)reviews[page.id].publication_basis='Owner requested publication of current preview on 2026-12-14; technical review remains in progress.';
   if(fs.existsSync(draft))fs.unlinkSync(draft);

@@ -7,7 +7,7 @@ description: "UE学习笔记：动画蓝图 C++ 类笔记：UPlayerAnim。"
 categories: ["游戏开发","Unreal Engine"]
 tags: ["Unreal Engine","UE"]
 cover: "/assets/pixel-world.svg"
-comments: false
+comments: true
 onenote_import_status: "owner_approved_learning_notes"
 note_series: "UE"
 note_series_order: 8

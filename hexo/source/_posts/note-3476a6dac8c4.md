@@ -7,7 +7,7 @@ description: "处理共享属性、动画替换与受击状态下的导航行为
 categories: ["游戏开发","Unity","3D RPG 基础"]
 tags: ["Unity","3D RPG 基础"]
 cover: "/assets/pixel-world.svg"
-comments: false
+comments: true
 onenote_import_status: "owner_approved_learning_notes"
 note_series: "3D RPG 基础"
 note_series_order: 17

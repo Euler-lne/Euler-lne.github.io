@@ -7,7 +7,7 @@ description: "从可行走区域、角色体积与障碍物三个方面配置 Na
 categories: ["游戏开发","Unity","3D RPG 基础"]
 tags: ["Unity","3D RPG 基础"]
 cover: "/assets/pixel-world.svg"
-comments: false
+comments: true
 onenote_import_status: "owner_approved_learning_notes"
 note_series: "3D RPG 基础"
 note_series_order: 3

@@ -7,7 +7,7 @@ description: "Robbie学习笔记：音效。"
 categories: ["游戏开发","Unity","Robbie"]
 tags: ["Unity","Robbie"]
 cover: "/assets/pixel-world.svg"
-comments: false
+comments: true
 onenote_import_status: "owner_approved_learning_notes"
 note_series: "Robbie"
 note_series_order: 10

@@ -7,7 +7,7 @@ description: "迷失岛学习笔记：实现场景切换。"
 categories: ["游戏开发","Unity","迷失岛"]
 tags: ["Unity","迷失岛"]
 cover: "/assets/pixel-world.svg"
-comments: false
+comments: true
 onenote_import_status: "owner_approved_learning_notes"
 note_series: "迷失岛"
 note_series_order: 1
